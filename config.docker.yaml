@@ -1,0 +1,19 @@
+# Configuration used inside the Docker container.
+# Wiki sources are expected to be mounted read-only under /wikis.
+
+scan_root: /wikis
+
+wikis:
+  MyProject:
+    path: /wikis/MyProject/wiki
+    adapter: wiki_skill
+    display_name: "My Project"
+
+  AnotherProject:
+    path: /wikis/AnotherProject/docs/wiki
+    adapter: mkdocs
+    display_name: "Another Project"
+
+server:
+  host: "0.0.0.0"
+  port: 8000

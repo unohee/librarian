@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.info.title }} — {{ page.info.wiki_name }} | Librarian{% endblock %}
+
+{% block content %}
+{% include "partials/breadcrumb.html" %}
+
+<article class="wiki-page">
+    {% if page.info.tags %}
+    <div class="tag-list">
+        {% for tag in page.info.tags %}
+        <a href="/search?q={{ tag }}" class="tag">{{ tag }}</a>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if page.info.status %}
+    <span class="badge badge--{{ page.info.status }}">{{ page.info.status }}</span>
+    {% endif %}
+
+    {% if page.info.updated %}
+    <time class="updated">{{ page.info.updated }}</time>
+    {% endif %}
+
+    <div class="page-body">
+        {{ page.html | safe }}
+    </div>
+</article>
+
+{% if page.toc_html %}
+<aside class="toc">
+    <h3>Table of contents</h3>
+    {{ page.toc_html | safe }}
+</aside>
+{% endif %}
+{% endblock %}

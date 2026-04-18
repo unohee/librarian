@@ -1,0 +1,52 @@
+# === Python ===
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+.coverage
+htmlcov/
+pip-wheel-metadata/
+
+# === Runtime / logs ===
+logs/
+*.log
+*.pid
+
+# === Local configuration (never commit) ===
+# config.yaml contains real wiki paths/names that may reveal private projects.
+config.yaml
+config.local.yaml
+.env
+.env.*
+!.env.example
+
+# === IDE / editors ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# === macOS / OS ===
+.DS_Store
+Thumbs.db
+
+# === Claude Code session artifacts ===
+.claude/
+
+# === Personal scratch / notes ===
+scratch/
+notes/
+TODO.local.md

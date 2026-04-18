@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Search: {{ query }} | Librarian{% endblock %}
+
+{% block content %}
+<div class="search-page">
+    <h1>Search</h1>
+
+    <form class="search-form search-form--page" action="/search" method="get">
+        <input type="text" name="q" value="{{ query }}" placeholder="Enter your query..." autofocus>
+        <select name="wiki">
+            <option value="">All wikis</option>
+            {% for name in wiki_names %}
+            <option value="{{ name }}" {% if wiki_filter == name %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if query %}
+    <p class="result-count">{{ results|length }} result{{ 's' if results|length != 1 else '' }}</p>
+
+    <div class="search-results">
+        {% for result in results %}
+        <div class="result-item">
+            <a href="{{ result.page.url }}" class="result-title">
+                {{ result.page.title }}
+            </a>
+            <div class="result-meta">
+                <span class="result-wiki">{{ result.page.wiki_name }}</span>
+                {% if result.page.category %}
+                <span class="result-category">{{ result.page.category }}</span>
+                {% endif %}
+            </div>
+            {% if result.snippet %}
+            <p class="result-snippet">{{ result.snippet }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        {% if not results %}
+        <p class="no-results">No results for "{{ query }}".</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

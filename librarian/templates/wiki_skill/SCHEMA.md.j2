@@ -1,0 +1,93 @@
+# {{ display_name }} — Schema
+
+## Purpose
+
+{{ domain }}
+
+## Directory layout
+
+```
+{{ display_name }}/
+├── raw/              # original sources (immutable, LLM read-only)
+│   ├── articles/
+│   ├── papers/
+│   ├── notes/
+│   └── assets/
+├── wiki/
+│   ├── index.md      # content catalog
+│   ├── log.md        # chronological change log
+│   ├── entities/     # people, organizations, products
+│   ├── concepts/     # ideas, theories, patterns
+│   ├── sources/      # 1:1 summaries of items in raw/
+│   ├── topics/       # cross-source synthesis
+│   └── syntheses/    # answers, comparisons, analyses
+└── SCHEMA.md         # this file
+```
+
+## Page naming
+
+- filenames: `kebab-case.md`
+- entities: `entities/{slug}.md`
+- concepts: `concepts/{slug}.md`
+- sources: `sources/{YYMMDD}-{slug}.md`
+- topics: `topics/{slug}.md`
+- syntheses: `syntheses/{YYMMDD}-{query-slug}.md`
+
+## Frontmatter
+
+Every wiki page starts with YAML frontmatter:
+
+```yaml
+---
+title: "Page title"
+type: entity | concept | source | topic | synthesis
+tags: [tag1, tag2]
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
+status: active | draft | stale
+---
+```
+
+Type-specific extras:
+- **source**: `author`, `url`, `pub_date`, `ingested`
+- **entity**: `aliases`, `category`
+- **concept**: `related_concepts`, `aliases`
+- **synthesis**: `query`, `sources_cited: [...]`
+
+## Cross-references
+
+- Obsidian-compatible: `[[concepts/foo]]`
+- With alias: `[[concepts/foo|display text]]`
+- Anchor: `[[concepts/foo#section]]`
+- External links: standard markdown `[text](url)`
+
+## Ingest workflow
+
+1. Read the source (from `raw/` or a URL).
+2. Confirm the key takeaways with the user.
+3. Write `sources/{YYMMDD}-{slug}.md`.
+4. Create or update related entity/concept pages.
+5. Flag contradictions with a `⚠` marker on both sides.
+6. Update `index.md`, append to `log.md`.
+7. Report the diff to the user.
+
+## Query workflow
+
+1. Read `index.md` first.
+2. Open the relevant pages.
+3. Answer with citations.
+4. If the answer is a novel synthesis, save it under `syntheses/`.
+
+## Lint cadence
+
+- Monthly, or on request.
+- Look for contradictions, stale claims, orphans, missing cross-refs, data gaps.
+- Produce a report → get user approval → apply fixes → log the change.
+
+## Domain-specific rules
+
+(Add rules that apply only to this wiki here.)
+
+## Change log
+
+- [{{ created_date }}] initial scaffold (librarian init)

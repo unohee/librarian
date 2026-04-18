@@ -1,0 +1,13 @@
+<nav class="breadcrumb">
+    <a href="/">Librarian</a>
+    {% if page %}
+    <span class="sep">/</span>
+    <a href="/wiki/{{ page.info.wiki_name }}/">{{ page.info.wiki_name }}</a>
+    {% if page.info.category %}
+    <span class="sep">/</span>
+    <span>{{ page.info.category }}</span>
+    {% endif %}
+    <span class="sep">/</span>
+    <span class="current">{{ page.info.title }}</span>
+    {% endif %}
+</nav>

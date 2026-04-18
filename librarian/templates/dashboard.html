@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Librarian — Wiki portal{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Librarian</h1>
+    <p class="subtitle">Unified view over your local wikis.</p>
+
+    <div class="wiki-grid">
+        {% for wiki in summaries %}
+        <a href="{{ wiki.url }}" class="wiki-card">
+            <h2>{{ wiki.display_name }}</h2>
+            <div class="wiki-meta">
+                <span class="badge badge--{{ wiki.adapter_type }}">{{ wiki.adapter_type }}</span>
+                <span class="page-count">{{ wiki.page_count }} pages</span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

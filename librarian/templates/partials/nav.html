@@ -1,0 +1,31 @@
+<div class="nav-wikis">
+    {% for name, tree in nav_trees.items() %}
+    <div class="nav-wiki {% if current_wiki == name %}nav-wiki--active{% endif %}">
+        <details class="nav-section" {% if current_wiki == name or current_wiki is none %}open{% endif %}>
+            <summary class="nav-label depth-0">
+                {% if tree.url %}<a href="{{ tree.url }}">{{ tree.label }}</a>{% else %}{{ tree.label }}{% endif %}
+            </summary>
+            <ul class="nav-list">
+                {% for child in tree.children %}
+                <li>
+                    {% if child.children %}
+                    <details class="nav-section">
+                        <summary class="nav-label depth-1">{{ child.label }}</summary>
+                        <ul class="nav-list">
+                            {% for leaf in child.children %}
+                            <li>
+                                <a href="{{ leaf.url }}" class="nav-link">{{ leaf.label }}</a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </details>
+                    {% else %}
+                    <a href="{{ child.url }}" class="nav-link">{{ child.label }}</a>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </details>
+    </div>
+    {% endfor %}
+</div>

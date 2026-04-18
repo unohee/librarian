@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Librarian{% endblock %}</title>
+    <meta name="description" content="Local self-hosted wiki portal">
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header class="topbar">
+        <a href="/" class="logo">Librarian</a>
+        <form class="search-form" action="/search" method="get">
+            <input type="text" name="q" placeholder="Search... (press /)"
+                   value="{{ query|default('') }}" id="search-input" autocomplete="off">
+        </form>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">◐</button>
+    </header>
+
+    <div class="layout">
+        <nav class="sidebar" id="sidebar">
+            {% block sidebar %}
+            {% include "partials/nav.html" %}
+            {% endblock %}
+        </nav>
+
+        <main class="content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <script src="/static/js/search.js"></script>
+</body>
+</html>

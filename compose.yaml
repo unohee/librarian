@@ -1,0 +1,14 @@
+services:
+  librarian:
+    build: .
+    container_name: librarian
+    ports:
+      - "8800:8000"
+    volumes:
+      # Mount wiki sources read-only. Edit to match your projects.
+      # Note: Docker Desktop / OrbStack can only mount paths under your
+      # shared filesystem (typically $HOME); paths under /Volumes or other
+      # external mounts may not work without extra configuration.
+      - ~/dev/MyProject:/wikis/MyProject:ro
+      - ~/dev/AnotherProject:/wikis/AnotherProject:ro
+    restart: unless-stopped
